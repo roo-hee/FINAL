@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚫 404 - Page Not Found | Elite Bazaar Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-404.css">
+</head>
+<body class="luxury-error-page">
+    <!-- ✨ Animated Background -->
+    <div class="error-background">
+        <div class="floating-element el1"></div>
+        <div class="floating-element el2"></div>
+        <div class="floating-element el3"></div>
+        <div class="floating-element el4"></div>
+        <div class="floating-element el5"></div>
+    </div>
+
+    <!-- 🎭 Main Error Container -->
+    <div class="error-container">
+        <!-- Luxury Header -->
+        <header class="error-header">
+            <div class="error-brand">
+                <div class="error-logo animated-logo">
+                    <span>EB</span>
+                    <div class="logo-glow"></div>
+                </div>
+                <h1>Elite Bazaar</h1>
+                <p>Admin Panel</p>
+            </div>
+        </header>
+
+        <!-- Error Content -->
+        <main class="error-content">
+            <!-- Animated 404 -->
+            <div class="error-number">
+                <span class="digit digit-1">4</span>
+                <div class="error-icon">
+                    <i class="fas fa-search"></i>
+                    <div class="icon-pulse"></div>
+                </div>
+                <span class="digit digit-2">4</span>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message">
+                <h2><i class="fas fa-exclamation-triangle"></i> Page Not Found</h2>
+                <p>The page you're looking for has wandered off into the digital void.</p>
+                <div class="error-details">
+                    <div class="detail-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Timestamp: <span id="errorTimestamp">Loading...</span></span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Path: <span id="errorPath">Unknown</span></span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Session: <span class="status secure">Secure</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggested Actions -->
+            <div class="suggested-actions">
+                <h3><i class="fas fa-lightbulb"></i> Suggested Actions</h3>
+                <div class="actions-grid">
+                    <a href="admin-dashboard.html" class="action-card primary-action">
+                        <div class="action-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="action-content">
+                            <h4>Return to Dashboard</h4>
+                            <p>Go back to the main admin dashboard</p>
+                        </div>
+                        <div class="action-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <a href="admin-login.html" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <div class="action-content">
+                            <h4>Re-authenticate</h4>
+                            <p>Refresh your admin session</p>
+                        </div>
+                        <div class="action-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <a href="#" class="action-card" onclick="reportError()">
+                        <div class="action-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <div class="action-content">
+                            <h4>Report Issue</h4>
+                            <p>Notify our technical team</p>
+                        </div>
+                        <div class="action-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <a href="#" class="action-card" onclick="showHelp()">
+                        <div class="action-icon">
+                            <i class="fas fa-life-ring"></i>
+                        </div>
+                        <div class="action-content">
+                            <h4>Get Help</h4>
+                            <p>Access support documentation</p>
+                        </div>
+                        <div class="action-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <h3><i class="fas fa-search"></i> Search Instead</h3>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="What are you looking for?" id="errorSearch">
+                    <button class="luxury-btn search-btn" onclick="searchFromError()">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </div>
+                <div class="search-suggestions">
+                    <span>Popular searches:</span>
+                    <a href="#" onclick="suggestSearch('Dashboard')">Dashboard</a>
+                    <a href="#" onclick="suggestSearch('Products')">Products</a>
+                    <a href="#" onclick="suggestSearch('Orders')">Orders</a>
+                    <a href="#" onclick="suggestSearch('Customers')">Customers</a>
+                </div>
+            </div>
+
+            <!-- Technical Details (Collapsible) -->
+            <div class="technical-details">
+                <button class="details-toggle" onclick="toggleTechnicalDetails()">
+                    <i class="fas fa-code"></i>
+                    Technical Details
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="details-content" id="techDetails">
+                    <div class="detail-row">
+                        <span class="detail-label">Error Code:</span>
+                        <span class="detail-value">404 Not Found</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">HTTP Status:</span>
+                        <span class="detail-value status-code">404</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Request ID:</span>
+                        <span class="detail-value" id="requestId">EB-404-2024-12345</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">User Agent:</span>
+                        <span class="detail-value" id="userAgent">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Browser:</span>
+                        <span class="detail-value" id="browserInfo">Detecting...</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Error Footer -->
+        <footer class="error-footer">
+            <div class="footer-content">
+                <div class="security-status">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Protected by Elite Bazaar Security</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+                    <a href="#"><i class="fas fa-envelope"></i> Contact Support</a>
+                    <a href="#"><i class="fas fa-file-alt"></i> Status</a>
+                </div>
+                <div class="copyright">
+                    <i class="far fa-copyright"></i> 2024 Elite Bazaar Admin. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Report Error Modal -->
+    <div id="reportModal" class="luxury-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-bug"></i> Report Technical Issue</h2>
+                <span class="modal-close" onclick="closeReportModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="reportForm" class="report-form">
+                    <div class="form-group">
+                        <label>Error Description *</label>
+                        <textarea class="luxury-textarea" rows="4" placeholder="Describe what you were trying to do when the error occurred..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Page URL</label>
+                        <input type="text" class="luxury-input" id="errorUrl" readonly>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select class="luxury-select">
+                                <option>Low - Minor inconvenience</option>
+                                <option selected>Medium - Affects workflow</option>
+                                <option>High - Critical functionality broken</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Email</label>
+                            <input type="email" class="luxury-input" placeholder="admin@elitebazaar.com">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeReportModal()">Cancel</button>
+                <button type="submit" form="reportForm" class="luxury-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="luxury-modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-life-ring"></i> Need Help?</h2>
+                <span class="modal-close" onclick="closeHelpModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="help-sections">
+                    <div class="help-section">
+                        <h3><i class="fas fa-book"></i> Documentation</h3>
+                        <p>Browse our comprehensive admin documentation:</p>
+                        <ul class="help-links">
+                            <li><a href="#"><i class="fas fa-file-alt"></i> Admin User Guide</a></li>
+                            <li><a href="#"><i class="fas fa-video"></i> Video Tutorials</a></li>
+                            <li><a href="#"><i class="fas fa-download"></i> Quick Start PDF</a></li>
+                        </ul>
+                    </div>
+                    <div class="help-section">
+                        <h3><i class="fas fa-headset"></i> Live Support</h3>
+                        <p>Get immediate assistance:</p>
+                        <div class="support-options">
+                            <button class="support-btn">
+                                <i class="fas fa-comment-dots"></i> Live Chat
+                            </button>
+                            <button class="support-btn">
+                                <i class="fas fa-phone"></i> Call Support
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-404.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Elite Bazaar Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Luxury Sidebar -->
+        <aside class="luxury-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <span>EB</span>
+                </div>
+                <h2>Elite Bazaar</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>Main</h3>
+                    <a href="admin-dashboard.html" class="nav-item active">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-products.html" class="nav-item">
+                        <i class="fas fa-box"></i>
+                        <span>Products</span>
+                    </a>
+                    <a href="admin-orders.html" class="nav-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Orders</span>
+                        <span class="nav-badge">12</span>
+                    </a>
+                    <a href="admin-users.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                <h3>Management</h3>
+               <a href="#" class="nav-item">
+               <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+               </a>
+              <a href="admin-settings.html" class="nav-item">
+               <i class="fas fa-cog"></i>
+        <span>Settings</span>
+    </a>
+    <a href="admin-faqs.html" class="nav-item">
+        <i class="fas fa-question-circle"></i>
+        <span>FAQ</span>
+    </a>
+</div>
+
+<div class="nav-section">
+    <h3>System</h3>
+    <a href="admin-404.html" class="nav-item">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>404 Page</span>
+    </a>
+</div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name">Administrator</div>
+                        <div class="profile-role">Super Admin</div>
+                    </div>
+                </div>
+                <a href="admin-login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Header -->
+            <header class="dashboard-header">
+                <div class="header-title">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back, Administrator! Here's what's happening today.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="currentDate">Loading...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid">
+                <div class="stat-card revenue-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">₨ 248,567</div>
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            12.5% increase
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card orders-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">1,248</div>
+                        <div class="stat-label">Total Orders</div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            8.3% increase
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card products-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">456</div>
+                        <div class="stat-label">Products</div>
+                        <div class="stat-trend">
+                            <i class="fas fa-minus"></i>
+                            No change
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card customers-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">5,678</div>
+                        <div class="stat-label">Customers</div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            15.2% increase
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts & Recent Activity -->
+            <section class="dashboard-content">
+                <div class="content-grid">
+                    <!-- Revenue Chart -->
+                    <div class="content-card chart-card">
+                        <div class="card-header">
+                            <h3>Revenue Analytics</h3>
+                            <select class="period-select">
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                                <option>Last 90 Days</option>
+                            </select>
+                        </div>
+                        <div class="chart-placeholder">
+                            <div class="chart-visual">
+                                <!-- Chart bars for visualization -->
+                                <div class="chart-bar" style="height: 60%"></div>
+                                <div class="chart-bar" style="height: 80%"></div>
+                                <div class="chart-bar" style="height: 45%"></div>
+                                <div class="chart-bar" style="height: 90%"></div>
+                                <div class="chart-bar" style="height: 70%"></div>
+                                <div class="chart-bar" style="height: 85%"></div>
+                                <div class="chart-bar" style="height: 65%"></div>
+                            </div>
+                            <div class="chart-labels">
+                                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Orders -->
+                    <div class="content-card orders-card">
+                        <div class="card-header">
+                            <h3>Recent Orders</h3>
+                            <a href="admin-orders.html" class="view-all">View All</a>
+                        </div>
+                        <div class="orders-list">
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <div class="order-id">#EB-7845</div>
+                                    <div class="order-customer">Ayesha Khan</div>
+                                </div>
+                                <div class="order-amount">₨ 12,499</div>
+                                <div class="order-status delivered">Delivered</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <div class="order-id">#EB-7844</div>
+                                    <div class="order-customer">Ali Ahmed</div>
+                                </div>
+                                <div class="order-amount">₨ 8,750</div>
+                                <div class="order-status shipping">Shipping</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <div class="order-id">#EB-7843</div>
+                                    <div class="order-customer">Sara Javed</div>
+                                </div>
+                                <div class="order-amount">₨ 15,299</div>
+                                <div class="order-status processing">Processing</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <div class="order-id">#EB-7842</div>
+                                    <div class="order-customer">Omar Farooq</div>
+                                </div>
+                                <div class="order-amount">₨ 6,499</div>
+                                <div class="order-status delivered">Delivered</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="actions-grid">
+                        <a href="admin-products.html" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="action-text">Add New Product</div>
+                        </a>
+                        <a href="admin-orders.html" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="action-text">View Orders</div>
+                        </a>
+                        <a href="#" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="action-text">Generate Report</div>
+                        </a>
+                        <a href="#" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="action-text">Settings</div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Management | Elite Bazaar Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-products.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Luxury Sidebar -->
+        <aside class="luxury-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <span>EB</span>
+                </div>
+                <h2>Elite Bazaar</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>Main</h3>
+                    <a href="admin-dashboard.html" class="nav-item">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-products.html" class="nav-item active">
+                        <i class="fas fa-box"></i>
+                        <span>Products</span>
+                        <span class="nav-badge">456</span>
+                    </a>
+                    <a href="admin-orders.html" class="nav-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Orders</span>
+                    </a>
+                    <a href="admin-users.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name">Administrator</div>
+                        <div class="profile-role">Super Admin</div>
+                    </div>
+                </div>
+                <a href="admin-login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Products Header -->
+            <header class="products-header">
+                <div class="header-title">
+                    <h1>Product Management</h1>
+                    <p>Manage your luxury product catalog with elegance</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search products..." class="search-input">
+                    </div>
+                    <button class="luxury-btn add-product-btn" onclick="openAddProductModal()">
+                        <i class="fas fa-plus"></i>
+                        Add New Product
+                    </button>
+                </div>
+            </header>
+
+            <!-- Products Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select class="filter-select">
+                        <option>All Categories</option>
+                        <option>Fashion</option>
+                        <option>Electronics</option>
+                        <option>Home & Living</option>
+                        <option>Accessories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select class="filter-select">
+                        <option>All Status</option>
+                        <option>Active</option>
+                        <option>Out of Stock</option>
+                        <option>Archived</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sort By:</label>
+                    <select class="filter-select">
+                        <option>Newest First</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Best Selling</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <section class="products-grid">
+                <!-- Product Card 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Luxury Watch">
+                        <div class="product-badge featured">Featured</div>
+                        <div class="product-actions">
+                            <button class="action-btn edit-btn" onclick="editProduct(1)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteProduct(1)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Premium Luxury Watch</h3>
+                        <p class="product-category">Accessories • Watches</p>
+                        <div class="product-price">
+                            <span class="current-price">₨ 45,999</span>
+                            <span class="original-price">₨ 52,999</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="stock-info">
+                                <i class="fas fa-box"></i>
+                                <span class="in-stock">In Stock (24)</span>
+                            </div>
+                            <div class="sales-info">
+                                <i class="fas fa-chart-line"></i>
+                                <span>128 sold</span>
+                            </div>
+                        </div>
+                        <div class="product-status active">Active</div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Smart Watch">
+                        <div class="product-badge new">New</div>
+                        <div class="product-actions">
+                            <button class="action-btn edit-btn" onclick="editProduct(2)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteProduct(2)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Elite Smart Watch</h3>
+                        <p class="product-category">Electronics • Wearables</p>
+                        <div class="product-price">
+                            <span class="current-price">₨ 32,499</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="stock-info">
+                                <i class="fas fa-box"></i>
+                                <span class="low-stock">Low Stock (5)</span>
+                            </div>
+                            <div class="sales-info">
+                                <i class="fas fa-chart-line"></i>
+                                <span>89 sold</span>
+                            </div>
+                        </div>
+                        <div class="product-status active">Active</div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Designer Bag">
+                        <div class="product-actions">
+                            <button class="action-btn edit-btn" onclick="editProduct(3)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteProduct(3)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Designer Leather Bag</h3>
+                        <p class="product-category">Fashion • Bags</p>
+                        <div class="product-price">
+                            <span class="current-price">₨ 28,999</span>
+                            <span class="original-price">₨ 35,999</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="stock-info">
+                                <i class="fas fa-box"></i>
+                                <span class="out-of-stock">Out of Stock</span>
+                            </div>
+                            <div class="sales-info">
+                                <i class="fas fa-chart-line"></i>
+                                <span>204 sold</span>
+                            </div>
+                        </div>
+                        <div class="product-status archived">Archived</div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Wireless Headphones">
+                        <div class="product-badge sale">Sale</div>
+                        <div class="product-actions">
+                            <button class="action-btn edit-btn" onclick="editProduct(4)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteProduct(4)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Premium Wireless Headphones</h3>
+                        <p class="product-category">Electronics • Audio</p>
+                        <div class="product-price">
+                            <span class="current-price">₨ 18,499</span>
+                            <span class="original-price">₨ 24,999</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="stock-info">
+                                <i class="fas fa-box"></i>
+                                <span class="in-stock">In Stock (42)</span>
+                            </div>
+                            <div class="sales-info">
+                                <i class="fas fa-chart-line"></i>
+                                <span>156 sold</span>
+                            </div>
+                        </div>
+                        <div class="product-status active">Active</div>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Luxury Perfume">
+                        <div class="product-actions">
+                            <button class="action-btn edit-btn" onclick="editProduct(5)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteProduct(5)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Exclusive Fragrance</h3>
+                        <p class="product-category">Beauty • Perfumes</p>
+                        <div class="product-price">
+                            <span class="current-price">₨ 12,999</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="stock-info">
+                                <i class="fas fa-box"></i>
+                                <span class="in-stock">In Stock (18)</span>
+                            </div>
+                            <div class="sales-info">
+                                <i class="fas fa-chart-line"></i>
+                                <span>73 sold</span>
+                            </div>
+                        </div>
+                        <div class="product-status active">Active</div>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sports Shoes">
+                        <div class="product-badge new">New</div>
+                        <div class="product-actions">
+                            <button class="action-btn edit-btn" onclick="editProduct(6)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteProduct(6)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Limited Edition Sneakers</h3>
+                        <p class="product-category">Fashion • Footwear</p>
+                        <div class="product-price">
+                            <span class="current-price">₨ 22,499</span>
+                        </div>
+                        <div class="product-meta">
+                            <div class="stock-info">
+                                <i class="fas fa-box"></i>
+                                <span class="in-stock">In Stock (15)</span>
+                            </div>
+                            <div class="sales-info">
+                                <i class="fas fa-chart-line"></i>
+                                <span>31 sold</span>
+                            </div>
+                        </div>
+                        <div class="product-status active">Active</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                    Previous
+                </button>
+                <div class="pagination-pages">
+                    <span class="page-number active">1</span>
+                    <span class="page-number">2</span>
+                    <span class="page-number">3</span>
+                    <span class="page-dots">...</span>
+                    <span class="page-number">8</span>
+                </div>
+                <button class="pagination-btn next-btn">
+                    Next
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Product</h2>
+                <span class="modal-close" onclick="closeAddProductModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addProductForm" class="product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" class="form-input" placeholder="Enter product name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select class="form-input" required>
+                                <option value="">Select Category</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="home">Home & Living</option>
+                                <option value="accessories">Accessories</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Price</label>
+                            <input type="number" class="form-input" placeholder="0.00" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Quantity</label>
+                            <input type="number" class="form-input" placeholder="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="form-input" rows="4" placeholder="Enter product description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Images</label>
+                        <div class="image-upload">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click to upload product images</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeAddProductModal()">Cancel</button>
+                <button type="submit" form="addProductForm" class="luxury-btn">Add Product</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-products.js"></script>
+</body>
+</html>

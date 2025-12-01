@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers Management | Elite Bazaar Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-users.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Luxury Sidebar -->
+        <aside class="luxury-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <span>EB</span>
+                </div>
+                <h2>Elite Bazaar</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>Main</h3>
+                    <a href="admin-dashboard.html" class="nav-item">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-products.html" class="nav-item">
+                        <i class="fas fa-box"></i>
+                        <span>Products</span>
+                    </a>
+                    <a href="admin-orders.html" class="nav-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Orders</span>
+                    </a>
+                    <a href="admin-users.html" class="nav-item active">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                        <span class="nav-badge">5.6K</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name">Administrator</div>
+                        <div class="profile-role">Super Admin</div>
+                    </div>
+                </div>
+                <a href="admin-login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Customers Header -->
+            <header class="customers-header">
+                <div class="header-title">
+                    <h1>Customer Management</h1>
+                    <p>Manage your elite customer base with sophistication</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search customers..." class="search-input">
+                    </div>
+                    <button class="luxury-btn add-customer-btn" onclick="openAddCustomerModal()">
+                        <i class="fas fa-user-plus"></i>
+                        Add Customer
+                    </button>
+                </div>
+            </header>
+
+            <!-- Customers Stats -->
+            <section class="customers-stats">
+                <div class="stat-card total-customers">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">5,678</div>
+                        <div class="stat-label">Total Customers</div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            15.2% increase
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card active-customers">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">4,892</div>
+                        <div class="stat-label">Active Customers</div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            8.7% increase
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card new-customers">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">234</div>
+                        <div class="stat-label">New This Month</div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            12.3% increase
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card vip-customers">
+                    <div class="stat-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">VIP Customers</div>
+                        <div class="stat-trend">
+                            <i class="fas fa-minus"></i>
+                            No change
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customers Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select class="filter-select" onchange="filterCustomers()">
+                        <option value="all">All Customers</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="vip">VIP</option>
+                        <option value="new">New</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sort By:</label>
+                    <select class="filter-select" onchange="sortCustomers()">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="orders">Most Orders</option>
+                        <option value="spent">Total Spent</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Customer Type:</label>
+                    <select class="filter-select" onchange="filterCustomers()">
+                        <option value="all">All Types</option>
+                        <option value="regular">Regular</option>
+                        <option value="premium">Premium</option>
+                        <option value="vip">VIP</option>
+                        <option value="wholesale">Wholesale</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Customers Grid -->
+            <section class="customers-grid">
+                <!-- Customer Card 1 -->
+                <div class="customer-card vip">
+                    <div class="customer-header">
+                        <div class="customer-avatar">
+                           <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Ayesha Khan">
+                        
+                            <div class="vip-badge">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <div class="customer-actions">
+                            <button class="action-btn edit-btn" onclick="editCustomer(1)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <div class="dropdown">
+                                <button class="action-btn more-btn">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <button onclick="viewCustomer(1)">View Profile</button>
+                                    <button onclick="sendMessage(1)">Send Message</button>
+                                    <button onclick="toggleVIP(1)">Remove VIP</button>
+                                    <button onclick="deactivateCustomer(1)">Deactivate</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="customer-info">
+                        <h3 class="customer-name">Ayesha Khan</h3>
+                        <p class="customer-email">ayesha.khan@email.com</p>
+                        <div class="customer-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Karachi, Pakistan</span>
+                        </div>
+                        <div class="customer-meta">
+                            <div class="meta-item">
+                                <div class="meta-value">28</div>
+                                <div class="meta-label">Orders</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-value">₨ 248,567</div>
+                                <div class="meta-label">Total Spent</div>
+                            </div>
+                        </div>
+                        <div class="customer-status active">Active</div>
+                    </div>
+                </div>
+
+                <!-- Customer Card 2 -->
+                <div class="customer-card premium">
+                    <div class="customer-header">
+                        <div class="customer-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Ali Ahmed">
+                        </div>
+                        <div class="customer-actions">
+                            <button class="action-btn edit-btn" onclick="editCustomer(2)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <div class="dropdown">
+                                <button class="action-btn more-btn">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <button onclick="viewCustomer(2)">View Profile</button>
+                                    <button onclick="sendMessage(2)">Send Message</button>
+                                    <button onclick="toggleVIP(2)">Make VIP</button>
+                                    <button onclick="deactivateCustomer(2)">Deactivate</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="customer-info">
+                        <h3 class="customer-name">Ali Ahmed</h3>
+                        <p class="customer-email">ali.ahmed@email.com</p>
+                        <div class="customer-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Lahore, Pakistan</span>
+                        </div>
+                        <div class="customer-meta">
+                            <div class="meta-item">
+                                <div class="meta-value">15</div>
+                                <div class="meta-label">Orders</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-value">₨ 124,850</div>
+                                <div class="meta-label">Total Spent</div>
+                            </div>
+                        </div>
+                        <div class="customer-status active">Active</div>
+                    </div>
+                </div>
+
+                <!-- Customer Card 3 -->
+                <div class="customer-card new">
+                    <div class="customer-header">
+                        <div class="customer-avatar">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sara Javed">
+                            <div class="new-badge">New</div>
+                        </div>
+                        <div class="customer-actions">
+                            <button class="action-btn edit-btn" onclick="editCustomer(3)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <div class="dropdown">
+                                <button class="action-btn more-btn">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <button onclick="viewCustomer(3)">View Profile</button>
+                                    <button onclick="sendMessage(3)">Send Message</button>
+                                    <button onclick="toggleVIP(3)">Make VIP</button>
+                                    <button onclick="deactivateCustomer(3)">Deactivate</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="customer-info">
+                        <h3 class="customer-name">Sara Javed</h3>
+                        <p class="customer-email">sara.javed@email.com</p>
+                        <div class="customer-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Islamabad, Pakistan</span>
+                        </div>
+                        <div class="customer-meta">
+                            <div class="meta-item">
+                                <div class="meta-value">3</div>
+                                <div class="meta-label">Orders</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-value">₨ 45,299</div>
+                                <div class="meta-label">Total Spent</div>
+                            </div>
+                        </div>
+                        <div class="customer-status active">Active</div>
+                    </div>
+                </div>
+
+                <!-- Customer Card 4 -->
+                <div class="customer-card">
+                    <div class="customer-header">
+                        <div class="customer-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Omar Farooq">
+                        </div>
+                        <div class="customer-actions">
+                            <button class="action-btn edit-btn" onclick="editCustomer(4)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <div class="dropdown">
+                                <button class="action-btn more-btn">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <button onclick="viewCustomer(4)">View Profile</button>
+                                    <button onclick="sendMessage(4)">Send Message</button>
+                                    <button onclick="toggleVIP(4)">Make VIP</button>
+                                    <button onclick="deactivateCustomer(4)">Deactivate</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="customer-info">
+                        <h3 class="customer-name">Omar Farooq</h3>
+                        <p class="customer-email">omar.farooq@email.com</p>
+                        <div class="customer-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Rawalpindi, Pakistan</span>
+                        </div>
+                        <div class="customer-meta">
+                            <div class="meta-item">
+                                <div class="meta-value">9</div>
+                                <div class="meta-label">Orders</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-value">₨ 78,450</div>
+                                <div class="meta-label">Total Spent</div>
+                            </div>
+                        </div>
+                        <div class="customer-status active">Active</div>
+                    </div>
+                </div>
+
+                <!-- Customer Card 5 -->
+                <div class="customer-card vip">
+                    <div class="customer-header">
+                        <div class="customer-avatar">
+                            <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Fatima Noor">
+                            <div class="vip-badge">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <div class="customer-actions">
+                            <button class="action-btn edit-btn" onclick="editCustomer(5)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <div class="dropdown">
+                                <button class="action-btn more-btn">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <button onclick="viewCustomer(5)">View Profile</button>
+                                    <button onclick="sendMessage(5)">Send Message</button>
+                                    <button onclick="toggleVIP(5)">Remove VIP</button>
+                                    <button onclick="deactivateCustomer(5)">Deactivate</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="customer-info">
+                        <h3 class="customer-name">Fatima Noor</h3>
+                        <p class="customer-email">fatima.noor@email.com</p>
+                        <div class="customer-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Karachi, Pakistan</span>
+                        </div>
+                        <div class="customer-meta">
+                            <div class="meta-item">
+                                <div class="meta-value">42</div>
+                                <div class="meta-label">Orders</div>
+                                </div>
+
+                                <div class="meta-item">
+                                    <div class="meta-value">Rs 389,120</div>
+                                    <div class="meta-label">Total Spent</div>
+
+                                </div>
+                                </div>
+                                <div class="customer-status active">Active</div>
+                                </div>.
+                             </div>
+                             <!-- Customer Card 6 -->
+                <div class="customer-card inactive">
+                    <div class="customer-header">
+                        <div class="customer-avatar">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Bilal Raza">
+                        </div>
+                        <div class="customer-actions">
+                            <button class="action-btn edit-btn" onclick="editCustomer(6)">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <div class="dropdown">
+                                <button class="action-btn more-btn">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <button onclick="viewCustomer(6)">View Profile</button>
+                                    <button onclick="sendMessage(6)">Send Message</button>
+                                    <button onclick="activateCustomer(6)">Activate</button>
+                                    <button onclick="deleteCustomer(6)">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="customer-info">
+                        <h3 class="customer-name">Bilal Raza</h3>
+                        <p class="customer-email">bilal.raza@email.com</p>
+                        <div class="customer-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Faisalabad, Pakistan</span>
+                        </div>
+                        <div class="customer-meta">
+                            <div class="meta-item">
+                                <div class="meta-value">7</div>
+                                <div class="meta-label">Orders</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-value">₨ 56,780</div>
+                                <div class="meta-label">Total Spent</div>
+                            </div>
+                        </div>
+                        <div class="customer-status inactive">Inactive</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                    Previous
+                </button>
+                <div class="pagination-pages">
+                    <span class="page-number active">1</span>
+                    <span class="page-number">2</span>
+                    <span class="page-number">3</span>
+                    <span class="page-dots">...</span>
+                    <span class="page-number">24</span>
+                </div>
+                <button class="pagination-btn next-btn">
+                    Next
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div id="addCustomerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Customer</h2>
+                <span class="modal-close" onclick="closeAddCustomerModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addCustomerForm" class="customer-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="form-input" placeholder="Enter customer name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-input" placeholder="customer@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" class="form-input" placeholder="+92 300 1234567">
+                        </div>
+                        <div class="form-group">
+                            <label>Customer Type</label>
+                            <select class="form-input">
+                                <option value="regular">Regular</option>
+                                <option value="premium">Premium</option>
+                                <option value="vip">VIP</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea class="form-input" rows="3" placeholder="Enter customer address"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea class="form-input" rows="2" placeholder="Additional notes about the customer"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeAddCustomerModal()">Cancel</button>
+                <button type="submit" form="addCustomerForm" class="luxury-btn">Add Customer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-users.js"></script>
+</body>
+</html>
+
+                            

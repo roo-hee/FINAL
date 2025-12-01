@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | EliteBazaar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body class="auth-page">
+    <!-- Luxury Auth Container -->
+    <div class="auth-container">
+        <!-- Left Side - Brand Showcase -->
+        <div class="auth-showcase">
+            <div class="showcase-background"></div>
+            <div class="showcase-content">
+                <div class="brand-presentation">
+                    <div class="auth-logo">
+                        <div class="logo-icon-large">EB</div>
+                        <div class="logo-text-large">
+                            <span class="logo-main">EliteBazaar</span>
+                            <span class="logo-tagline">Where Luxury Meets Convenience</span>
+                        </div>
+                    </div>
+                    
+                    <div class="showcase-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">⭐</div>
+                            <div class="feature-text">
+                                <h4>Premium Products</h4>
+                                <p>Curated collection of luxury items</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">🚚</div>
+                            <div class="feature-text">
+                                <h4>Express Delivery</h4>
+                                <p>Fast and discreet shipping</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">🔒</div>
+                            <div class="feature-text">
+                                <h4>Secure Shopping</h4>
+                                <p>Your privacy is our priority</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <p>"EliteBazaar redefined my shopping experience. Pure luxury!"</p>
+                        <span>- Malaika Basharat, VIP Client</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="auth-form-side">
+            <div class="form-container">
+                <!-- Back to Home -->
+                <a href="index.html" class="back-home">
+                    <span class="back-arrow">←</span>
+                    Back to Home
+                </a>
+
+                <!-- Login Form -->
+                <div class="form-header">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to your EliteBazaar account</p>
+                </div>
+
+                <form class="luxury-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <div class="input-container">
+                            <span class="input-icon">✉️</span>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input"
+                                placeholder="Enter your email address"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-container">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-input"
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="luxury-checkbox">
+                            <input type="checkbox" name="remember">
+                            <span class="checkmark"></span>
+                            Remember me for 30 days
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn">
+                        <span class="btn-text">Sign In</span>
+                        <span class="btn-spinner" style="display: none;">⏳</span>
+                    </button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+
+                <div class="social-auth">
+                    <button class="social-btn google-btn">
+                        <span class="social-icon">🔍</span>
+                        <span>Google</span>
+                    </button>
+                    <button class="social-btn apple-btn">
+                        <span class="social-icon">🍎</span>
+                        <span>Apple</span>
+                    </button>
+                </div>
+
+                <div class="auth-switch">
+                    <p>Don't have an account? 
+                        <a href="#" class="switch-link" id="showSignup">Create account</a>
+                    </p>
+                </div>
+
+                <!-- Signup Form (Hidden by Default) -->
+                <div class="signup-form" id="signupForm" style="display: none;">
+                    <div class="form-header">
+                        <h1>Join EliteBazaar</h1>
+                        <p>Create your luxury shopping account</p>
+                    </div>
+
+                    <form class="luxury-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <div class="input-container">
+                                    <span class="input-icon">👤</span>
+                                    <input 
+                                        type="text" 
+                                        id="firstName" 
+                                        name="firstName"
+                                        class="form-input"
+                                        placeholder="First name"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <div class="input-container">
+                                    <span class="input-icon">👤</span>
+                                    <input 
+                                        type="text" 
+                                        id="lastName" 
+                                        name="lastName"
+                                        class="form-input"
+                                        placeholder="Last name"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupEmail" class="form-label">Email Address</label>
+                            <div class="input-container">
+                                <span class="input-icon">✉️</span>
+                                <input 
+                                    type="email" 
+                                    id="signupEmail" 
+                                    name="email"
+                                    class="form-input"
+                                    placeholder="Enter your email"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <div class="input-container">
+                                <span class="input-icon">🔒</span>
+                                <input 
+                                    type="password" 
+                                    id="signupPassword" 
+                                    name="password"
+                                    class="form-input"
+                                    placeholder="Create a password"
+                                    required
+                                >
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar"></div>
+                                <span class="strength-text">Password strength</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="terms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="auth-submit-btn">
+                            <span class="btn-text">Create Account</span>
+                        </button>
+                    </form>
+
+                    <div class="auth-switch">
+                        <p>Already have an account? 
+                            <a href="#" class="switch-link" id="showLogin">Sign in</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner-icon">EB</div>
+            <p>Accessing your luxury experience...</p>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

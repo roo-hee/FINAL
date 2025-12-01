@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronograph Watch | EliteBazaar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Premium Header -->
+    <header class="luxury-header">
+        <div class="container">
+            <div class="brand-logo">
+                <div class="logo-icon">EB</div>
+                <div class="logo-text">
+                    <span class="logo-main">EliteBazaar</span>
+                    <span class="logo-tagline">Luxury Redefined</span>
+                </div>
+            </div>
+
+            <nav class="luxury-nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="nav-icon">🛍️</span>
+                    <span class="nav-text">Collections</span>
+                </a>
+                <a href="product-details.html" class="nav-item active">
+                    <span class="nav-icon">⭐</span>
+                    <span class="nav-text">Featured</span>
+                </a>
+                <a href="cart.html" class="nav-item">
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-text">Cart</span>
+                    <span class="cart-badge">3</span>
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" placeholder="Search luxury items..." class="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <a href="login.html" class="auth-btn">
+                    <span class="auth-icon">👤</span>
+                    <span>Account</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Details Main -->
+    <main class="product-details-main">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="products.html">Watches</a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="current">Submariner Chronograph</span>
+            </div>
+
+            <div class="product-details-layout">
+                <!-- Product Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Submariner Chronograph" 
+                             id="mainImage">
+                        <div class="image-badges">
+                            <span class="badge premium">Premium</span>
+                            <span class="badge limited">Limited Edition</span>
+                        </div>
+                        <button class="zoom-btn" id="zoomBtn">🔍</button>
+                    </div>
+                    
+                    <div class="image-thumbnails">
+                        <div class="thumbnail active" data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Front View">
+                        </div>
+                        <div class="thumbnail" data-image="https://images.unsplash.com/photo-1547996160-81dfd14e0c5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                            <img src="https://images.unsplash.com/photo-1547996160-81dfd14e0c5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Side View">
+                        </div>
+                        <div class="thumbnail" data-image="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                            <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Back View">
+                        </div>
+                        <div class="thumbnail" data-image="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                            <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Wrist View">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Information -->
+                <div class="product-info">
+                    <div class="product-header">
+                        <div class="product-brand">Rolex</div>
+                        <h1 class="product-title">Submariner Date Chronograph</h1>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <span>★★★★★</span>
+                                <span class="rating-value">4.9</span>
+                                <span class="review-count">(128 reviews)</span>
+                            </div>
+                            <a href="#reviews" class="see-reviews">See all reviews</a>
+                        </div>
+                    </div>
+
+                    <div class="product-pricing">
+                        <div class="price-container">
+                            <span class="current-price">$8,500.00</span>
+                            <span class="original-price">$9,999.00</span>
+                            <span class="discount-percent">Save 15%</span>
+                        </div>
+                        <div class="price-note">Inclusive of all taxes | Free worldwide shipping</div>
+                    </div>
+
+                    <div class="product-description">
+                        <p>Experience unparalleled precision with the Rolex Submariner Chronograph. This exceptional timepiece combines Swiss craftsmanship with contemporary elegance, featuring a self-winding mechanical movement and a stunning ceramic bezel.</p>
+                    </div>
+
+                    <!-- Product Options -->
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label class="option-label">Dial Color</label>
+                            <div class="color-options">
+                                <label class="color-option active">
+                                    <input type="radio" name="color" value="black" checked>
+                                    <span class="color-swatch black"></span>
+                                    <span class="color-name">Onyx Black</span>
+                                </label>
+                                <label class="color-option">
+                                    <input type="radio" name="color" value="blue">
+                                    <span class="color-swatch blue"></span>
+                                    <span class="color-name">Sapphire Blue</span>
+                                </label>
+                                <label class="color-option">
+                                    <input type="radio" name="color" value="green">
+                                    <span class="color-swatch green"></span>
+                                    <span class="color-name">Emerald Green</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">Strap Material</label>
+                            <div class="strap-options">
+                                <label class="strap-option active">
+                                    <input type="radio" name="strap" value="steel" checked>
+                                    <span class="strap-name">Oyster Steel</span>
+                                </label>
+                                <label class="strap-option">
+                                    <input type="radio" name="strap" value="gold">
+                                    <span class="strap-name">18K White Gold</span>
+                                    <span class="strap-price">+$2,000.00</span>
+                                </label>
+                                <label class="strap-option">
+                                    <input type="radio" name="strap" value="leather">
+                                    <span class="strap-name">Alligator Leather</span>
+                                    <span class="strap-price">+$500.00</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">Quantity</label>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus-btn">-</button>
+                                <span class="quantity-display">1</span>
+                                <button class="quantity-btn plus-btn">+</button>
+                                <span class="stock-info">Only 3 left in stock</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn primary-btn">
+                            <span class="btn-icon">🛒</span>
+                            <span class="btn-text">Add to Cart</span>
+                        </button>
+                        <button class="buy-now-btn secondary-btn">
+                            <span class="btn-icon">⚡</span>
+                            <span class="btn-text">Buy Now</span>
+                        </button>
+                        <button class="wishlist-btn tertiary-btn">
+                            <span class="btn-icon">❤️</span>
+                            <span class="btn-text">Add to Wishlist</span>
+                        </button>
+                    </div>
+
+                    <!-- Product Features -->
+                    <div class="product-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">🚚</span>
+                            <div class="feature-text">
+                                <strong>Free Express Shipping</strong>
+                                <span>Delivered in 2-3 business days</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🔒</span>
+                            <div class="feature-text">
+                                <strong>Secure Payment</strong>
+                                <span>256-bit SSL encryption</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">↩️</span>
+                            <div class="feature-text">
+                                <strong>30-Day Returns</strong>
+                                <span>Hassle-free return policy</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🏷️</span>
+                            <div class="feature-text">
+                                <strong>Authenticity Guaranteed</strong>
+                                <span>Official manufacturer warranty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="description">Description</button>
+                    <button class="tab-btn" data-tab="specifications">Specifications</button>
+                    <button class="tab-btn" data-tab="reviews">Reviews (128)</button>
+                    <button class="tab-btn" data-tab="shipping">Shipping & Returns</button>
+                </div>
+
+                <div class="tabs-content">
+                    <div class="tab-panel active" id="description">
+                        <h3>Craftsmanship Excellence</h3>
+                        <p>The Rolex Submariner represents the pinnacle of Swiss watchmaking. Each component is meticulously crafted and assembled by master watchmakers, ensuring exceptional durability and precision.</p>
+                        
+                        <h4>Key Features</h4>
+                        <ul>
+                            <li>Self-winding mechanical movement</li>
+                            <li>Ceramic unidirectional rotatable bezel</li>
+                            <li>Waterproof to 300 meters / 1000 feet</li>
+                            <li>Scratch-resistant sapphire crystal</li>
+                            <li>48-hour power reserve</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-panel" id="specifications">
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <span class="spec-label">Movement</span>
+                                <span class="spec-value">Automatic Mechanical</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Case Material</span>
+                                <span class="spec-value">Oystersteel</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Bezel</span>
+                                <span class="spec-value">Cerachrom Ceramic</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Water Resistance</span>
+                                <span class="spec-value">300m / 1000ft</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Power Reserve</span>
+                                <span class="spec-value">Approx. 48 hours</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Warranty</span>
+                                <span class="spec-value">5 Years International</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Luxury Footer -->
+    <footer class="luxury-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <div class="logo-icon">EB</div>
+                        <span>EliteBazaar</span>
+                    </div>
+                    <p class="footer-tagline">Redefining luxury shopping experience</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Shop</h4>
+                        <a href="products.html">All Products</a>
+                        <a href="#">New Arrivals</a>
+                        <a href="#">Best Sellers</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Shipping Info</a>
+                        <a href="#">Returns</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Company</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 EliteBazaar. All rights reserved. Crafted with luxury in mind.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

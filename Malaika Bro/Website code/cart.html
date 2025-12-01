@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | EliteBazaar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Premium Header -->
+    <header class="luxury-header">
+        <div class="container">
+            <div class="brand-logo">
+                <div class="logo-icon">EB</div>
+                <div class="logo-text">
+                    <span class="logo-main">EliteBazaar</span>
+                    <span class="logo-tagline">Luxury Redefined</span>
+                </div>
+            </div>
+
+            <nav class="luxury-nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="nav-icon">🛍️</span>
+                    <span class="nav-text">Collections</span>
+                </a>
+                <a href="product-details.html" class="nav-item">
+                    <span class="nav-icon">⭐</span>
+                    <span class="nav-text">Featured</span>
+                </a>
+                <a href="cart.html" class="nav-item active">
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-text">Cart</span>
+                    <span class="cart-badge">3</span>
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="auth-btn">
+                    <span class="auth-icon">👤</span>
+                    <span>Account</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Main Section -->
+    <main class="cart-main">
+        <div class="container">
+            <!-- Cart Header -->
+            <div class="cart-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="current">Shopping Cart</span>
+                </div>
+                <h1 class="page-title">Your Shopping Cart</h1>
+                <p class="page-subtitle">Review your luxury selections</p>
+            </div>
+
+            <div class="cart-layout">
+                <!-- Cart Items -->
+                <div class="cart-items-section">
+                    <div class="section-header">
+                        <h2>Selected Items (3)</h2>
+                        <button class="clear-cart-btn">Clear All</button>
+                    </div>
+
+                    <!-- Cart Item 1 -->
+                    <div class="cart-item luxury-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Luxury Watch">
+                            <div class="item-badge">Premium</div>
+                        </div>
+                        
+                        <div class="item-details">
+                            <h3 class="item-title">Chronograph Luxury Watch</h3>
+                            <p class="item-description">Swiss automatic movement, sapphire crystal</p>
+                            <div class="item-sku">SKU: EB-WATCH-001</div>
+                            
+                            <div class="item-actions">
+                                <button class="action-btn wishlist-btn">
+                                    <span class="action-icon">❤️</span>
+                                    Save for later
+                                </button>
+                                <button class="action-btn remove-btn">
+                                    <span class="action-icon">🗑️</span>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="item-price-section">
+                            <div class="price-display">
+                                <span class="current-price">$1,299.00</span>
+                                <span class="original-price">$1,599.00</span>
+                                <span class="discount-badge">Save $300</span>
+                            </div>
+                            
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus-btn">-</button>
+                                <span class="quantity-display">1</span>
+                                <button class="quantity-btn plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart Item 2 -->
+                    <div class="cart-item luxury-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Designer Bag">
+                            <div class="item-badge">Limited</div>
+                        </div>
+                        
+                        <div class="item-details">
+                            <h3 class="item-title">Designer Leather Handbag</h3>
+                            <p class="item-description">Genuine Italian leather, gold hardware</p>
+                            <div class="item-sku">SKU: EB-BAG-002</div>
+                            
+                            <div class="item-actions">
+                                <button class="action-btn wishlist-btn">
+                                    <span class="action-icon">❤️</span>
+                                    Save for later
+                                </button>
+                                <button class="action-btn remove-btn">
+                                    <span class="action-icon">🗑️</span>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="item-price-section">
+                            <div class="price-display">
+                                <span class="current-price">$899.00</span>
+                                <span class="original-price">$1,099.00</span>
+                                <span class="discount-badge">Save $200</span>
+                            </div>
+                            
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus-btn">-</button>
+                                <span class="quantity-display">1</span>
+                                <button class="quantity-btn plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart Item 3 -->
+                    <div class="cart-item luxury-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Premium Shoes">
+                        </div>
+                        
+                        <div class="item-details">
+                            <h3 class="item-title">Premium Leather Sneakers</h3>
+                            <p class="item-description">Handcrafted comfort, memory foam insole</p>
+                            <div class="item-sku">SKU: EB-SHOE-003</div>
+                            
+                            <div class="item-actions">
+                                <button class="action-btn wishlist-btn">
+                                    <span class="action-icon">❤️</span>
+                                    Save for later
+                                </button>
+                                <button class="action-btn remove-btn">
+                                    <span class="action-icon">🗑️</span>
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="item-price-section">
+                            <div class="price-display">
+                                <span class="current-price">$459.00</span>
+                            </div>
+                            
+                            <div class="quantity-controls">
+                                <button class="quantity-btn minus-btn">-</button>
+                                <span class="quantity-display">1</span>
+                                <button class="quantity-btn plus-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Continue Shopping -->
+                    <div class="continue-shopping">
+                        <a href="products.html" class="continue-btn">
+                            <span class="btn-icon">←</span>
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary-section">
+                    <div class="summary-card">
+                        <h3 class="summary-title">Order Summary</h3>
+                        
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal (3 items)</span>
+                                <span>$2,657.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Discount</span>
+                                <span class="discount-text">-$500.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span class="free-shipping">FREE</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax</span>
+                                <span>$186.00</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total-row">
+                                <span>Total</span>
+                                <span class="total-amount">$2,343.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Promo Code -->
+                        <div class="promo-section">
+                            <div class="promo-input-group">
+                                <input 
+                                    type="text" 
+                                    placeholder="Enter promo code" 
+                                    class="promo-input"
+                                >
+                                <button class="promo-apply-btn">Apply</button>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <button class="checkout-btn luxury-btn">
+                            <span class="btn-icon">🔒</span>
+                            <span class="btn-text">Proceed to Secure Checkout</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+
+                        <!-- Security Badges -->
+                        <div class="security-badges">
+                            <div class="security-item">
+                                <span class="security-icon">🔒</span>
+                                <span>SSL Secure</span>
+                            </div>
+                            <div class="security-item">
+                                <span class="security-icon">💳</span>
+                                <span>Encrypted Payment</span>
+                            </div>
+                            <div class="security-item">
+                                <span class="security-icon">🚚</span>
+                                <span>Free Shipping</span>
+                            </div>
+                        </div>
+
+                        <!-- Trust Indicators -->
+                        <div class="trust-indicators">
+                            <p class="trust-text">
+                                <span class="trust-icon">⭐</span>
+                                Your purchase is protected by our luxury guarantee
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Recently Viewed -->
+                    <div class="recently-viewed">
+                        <h4>Recently Viewed</h4>
+                        <div class="recent-items">
+                            <div class="recent-item">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Sports Shoes">
+                                <div class="recent-info">
+                                    <span class="recent-name">Sports Shoes</span>
+                                    <span class="recent-price">$199.00</span>
+                                </div>
+                            </div>
+                            <div class="recent-item">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Headphones">
+                                <div class="recent-info">
+                                    <span class="recent-name">Wireless Headphones</span>
+                                    <span class="recent-price">$299.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Luxury Footer -->
+    <footer class="luxury-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <div class="logo-icon">EB</div>
+                        <span>EliteBazaar</span>
+                    </div>
+                    <p class="footer-tagline">Redefining luxury shopping experience</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Shop</h4>
+                        <a href="products.html">All Products</a>
+                        <a href="#">New Arrivals</a>
+                        <a href="#">Best Sellers</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Shipping Info</a>
+                        <a href="#">Returns</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Company</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 EliteBazaar. All rights reserved. Crafted with luxury in mind.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

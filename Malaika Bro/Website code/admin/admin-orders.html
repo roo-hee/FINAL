@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Management | Elite Bazaar Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-orders.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Luxury Sidebar -->
+        <aside class="luxury-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <span>EB</span>
+                </div>
+                <h2>Elite Bazaar</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>Main</h3>
+                    <a href="admin-dashboard.html" class="nav-item">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-products.html" class="nav-item">
+                        <i class="fas fa-box"></i>
+                        <span>Products</span>
+                    </a>
+                    <a href="admin-orders.html" class="nav-item active">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Orders</span>
+                        <span class="nav-badge">12</span>
+                    </a>
+                    <a href="admin-users.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name">Administrator</div>
+                        <div class="profile-role">Super Admin</div>
+                    </div>
+                </div>
+                <a href="admin-login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Orders Header -->
+            <header class="orders-header">
+                <div class="header-title">
+                    <h1>Order Management</h1>
+                    <p>Manage and track customer orders with precision</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search orders..." class="search-input">
+                    </div>
+                    <div class="header-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Processing</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">45</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Orders Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select class="filter-select" onchange="filterOrders()">
+                        <option value="all">All Orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Date Range:</label>
+                    <select class="filter-select" onchange="filterOrders()">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sort By:</label>
+                    <select class="filter-select" onchange="sortOrders()">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="amount">Total Amount</option>
+                        <option value="customer">Customer Name</option>
+                    </select>
+                </div>
+                <button class="filter-btn luxury-btn" onclick="exportOrders()">
+                    <i class="fas fa-download"></i>
+                    Export
+                </button>
+            </div>
+
+            <!-- Orders Table -->
+            <section class="orders-section">
+                <div class="orders-table-container">
+                    <table class="luxury-orders-table">
+                        <thead>
+                            <tr>
+                                <th class="order-checkbox">
+                                    <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                                </th>
+                                <th class="order-id">Order ID</th>
+                                <th class="customer">Customer</th>
+                                <th class="date">Date</th>
+                                <th class="amount">Amount</th>
+                                <th class="status">Status</th>
+                                <th class="payment">Payment</th>
+                                <th class="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Order 1 -->
+                            <tr class="order-row" data-status="pending">
+                                <td class="order-checkbox">
+                                    <input type="checkbox" class="order-select" onchange="updateSelectedOrders()">
+                                </td>
+                                <td class="order-id">
+                                    <div class="order-id-text">#EB-7845</div>
+                                    <div class="order-items">3 items</div>
+                                </td>
+                                <td class="customer">
+                                    <div class="customer-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="customer-info">
+                                        <div class="customer-name">Ayesha Khan</div>
+                                        <div class="customer-contact">ayesha@email.com</div>
+                                    </div>
+                                </td>
+                                <td class="date">
+                                    <div class="order-date">Nov 30, 2024</div>
+                                    <div class="order-time">10:30 AM</div>
+                                </td>
+                                <td class="amount">
+                                    <div class="order-amount">₨ 12,499</div>
+                                </td>
+                                <td class="status">
+                                    <div class="status-badge pending">
+                                        <i class="fas fa-clock"></i>
+                                        Pending
+                                    </div>
+                                </td>
+                                <td class="payment">
+                                    <div class="payment-method">
+                                        <i class="fas fa-credit-card"></i>
+                                        Credit Card
+                                    </div>
+                                    <div class="payment-status paid">Paid</div>
+                                </td>
+                                <td class="actions">
+                                    <div class="action-buttons">
+                                        <button class="action-btn view-btn" onclick="viewOrder('EB-7845')" title="View Order">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn edit-btn" onclick="editOrder('EB-7845')" title="Edit Order">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <div class="dropdown">
+                                            <button class="action-btn more-btn" title="More Actions">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <div class="dropdown-menu">
+                                                <button onclick="confirmOrder('EB-7845')">Confirm Order</button>
+                                                <button onclick="cancelOrder('EB-7845')">Cancel Order</button>
+                                                <button onclick="printInvoice('EB-7845')">Print Invoice</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Order 2 -->
+                            <tr class="order-row" data-status="confirmed">
+                                <td class="order-checkbox">
+                                    <input type="checkbox" class="order-select" onchange="updateSelectedOrders()">
+                                </td>
+                                <td class="order-id">
+                                    <div class="order-id-text">#EB-7844</div>
+                                    <div class="order-items">2 items</div>
+                                </td>
+                                <td class="customer">
+                                    <div class="customer-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="customer-info">
+                                        <div class="customer-name">Ali Ahmed</div>
+                                        <div class="customer-contact">ali.ahmed@email.com</div>
+                                    </div>
+                                </td>
+                                <td class="date">
+                                    <div class="order-date">Nov 29, 2024</div>
+                                    <div class="order-time">02:15 PM</div>
+                                </td>
+                                <td class="amount">
+                                    <div class="order-amount">₨ 8,750</div>
+                                </td>
+                                <td class="status">
+                                    <div class="status-badge confirmed">
+                                        <i class="fas fa-check-circle"></i>
+                                        Confirmed
+                                    </div>
+                                </td>
+                                <td class="payment">
+                                    <div class="payment-method">
+                                        <i class="fas fa-university"></i>
+                                        Bank Transfer
+                                    </div>
+                                    <div class="payment-status paid">Paid</div>
+                                </td>
+                                <td class="actions">
+                                    <div class="action-buttons">
+                                        <button class="action-btn view-btn" onclick="viewOrder('EB-7844')" title="View Order">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn edit-btn" onclick="editOrder('EB-7844')" title="Edit Order">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <div class="dropdown">
+                                            <button class="action-btn more-btn" title="More Actions">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <div class="dropdown-menu">
+                                                <button onclick="processOrder('EB-7844')">Process Order</button>
+                                                <button onclick="cancelOrder('EB-7844')">Cancel Order</button>
+                                                <button onclick="printInvoice('EB-7844')">Print Invoice</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Order 3 -->
+                            <tr class="order-row" data-status="processing">
+                                <td class="order-checkbox">
+                                    <input type="checkbox" class="order-select" onchange="updateSelectedOrders()">
+                                </td>
+                                <td class="order-id">
+                                    <div class="order-id-text">#EB-7843</div>
+                                    <div class="order-items">1 item</div>
+                                </td>
+                                <td class="customer">
+                                    <div class="customer-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="customer-info">
+                                        <div class="customer-name">Sara Javed</div>
+                                        <div class="customer-contact">sara.j@email.com</div>
+                                    </div>
+                                </td>
+                                <td class="date">
+                                    <div class="order-date">Nov 28, 2024</div>
+                                    <div class="order-time">11:45 AM</div>
+                                </td>
+                                <td class="amount">
+                                    <div class="order-amount">₨ 15,299</div>
+                                </td>
+                                <td class="status">
+                                    <div class="status-badge processing">
+                                        <i class="fas fa-cog"></i>
+                                        Processing
+                                    </div>
+                                </td>
+                                <td class="payment">
+                                    <div class="payment-method">
+                                        <i class="fas fa-credit-card"></i>
+                                        Credit Card
+                                    </div>
+                                    <div class="payment-status paid">Paid</div>
+                                </td>
+                                <td class="actions">
+                                    <div class="action-buttons">
+                                        <button class="action-btn view-btn" onclick="viewOrder('EB-7843')" title="View Order">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn edit-btn" onclick="editOrder('EB-7843')" title="Edit Order">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <div class="dropdown">
+                                            <button class="action-btn more-btn" title="More Actions">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <div class="dropdown-menu">
+                                                <button onclick="shipOrder('EB-7843')">Mark as Shipped</button>
+                                                <button onclick="cancelOrder('EB-7843')">Cancel Order</button>
+                                                <button onclick="printInvoice('EB-7843')">Print Invoice</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Order 4 -->
+                            <tr class="order-row" data-status="shipped">
+                                <td class="order-checkbox">
+                                    <input type="checkbox" class="order-select" onchange="updateSelectedOrders()">
+                                </td>
+                                <td class="order-id">
+                                    <div class="order-id-text">#EB-7842</div>
+                                    <div class="order-items">4 items</div>
+                                </td>
+                                <td class="customer">
+                                    <div class="customer-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="customer-info">
+                                        <div class="customer-name">Omar Farooq</div>
+                                        <div class="customer-contact">omar.f@email.com</div>
+                                    </div>
+                                </td>
+                                <td class="date">
+                                    <div class="order-date">Nov 27, 2024</div>
+                                    <div class="order-time">04:20 PM</div>
+                                </td>
+                                <td class="amount">
+                                    <div class="order-amount">₨ 6,499</div>
+                                </td>
+                                <td class="status">
+                                    <div class="status-badge shipped">
+                                        <i class="fas fa-shipping-fast"></i>
+                                        Shipped
+                                    </div>
+                                </td>
+                                <td class="payment">
+                                    <div class="payment-method">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        Cash on Delivery
+                                    </div>
+                                    <div class="payment-status pending">Pending</div>
+                                </td>
+                                <td class="actions">
+                                    <div class="action-buttons">
+                                        <button class="action-btn view-btn" onclick="viewOrder('EB-7842')" title="View Order">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn edit-btn" onclick="editOrder('EB-7842')" title="Edit Order">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <div class="dropdown">
+                                            <button class="action-btn more-btn" title="More Actions">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <div class="dropdown-menu">
+                                                <button onclick="deliverOrder('EB-7842')">Mark as Delivered</button>
+                                                <button onclick="trackOrder('EB-7842')">Track Shipment</button>
+                                                <button onclick="printInvoice('EB-7842')">Print Invoice</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Order 5 -->
+                            <tr class="order-row" data-status="delivered">
+                                <td class="order-checkbox">
+                                    <input type="checkbox" class="order-select" onchange="updateSelectedOrders()">
+                                </td>
+                                <td class="order-id">
+                                    <div class="order-id-text">#EB-7841</div>
+                                    <div class="order-items">2 items</div>
+                                </td>
+                                <td class="customer">
+                                    <div class="customer-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="customer-info">
+                                        <div class="customer-name">Fatima Noor</div>
+                                        <div class="customer-contact">fatima.n@email.com</div>
+                                    </div>
+                                </td>
+                                <td class="date">
+                                    <div class="order-date">Nov 26, 2024</div>
+                                    <div class="order-time">09:15 AM</div>
+                                </td>
+                                <td class="amount">
+                                    <div class="order-amount">₨ 22,999</div>
+                                </td>
+                                <td class="status">
+                                    <div class="status-badge delivered">
+                                        <i class="fas fa-check-double"></i>
+                                        Delivered
+                                    </div>
+                                </td>
+                                <td class="payment">
+                                    <div class="payment-method">
+                                        <i class="fas fa-credit-card"></i>
+                                        Credit Card
+                                    </div>
+                                    <div class="payment-status paid">Paid</div>
+                                </td>
+                                <td class="actions">
+                                    <div class="action-buttons">
+                                        <button class="action-btn view-btn" onclick="viewOrder('EB-7841')" title="View Order">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn edit-btn" onclick="editOrder('EB-7841')" title="Edit Order">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <div class="dropdown">
+                                            <button class="action-btn more-btn" title="More Actions">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <div class="dropdown-menu">
+                                                <button onclick="viewOrder('EB-7841')">View Details</button>
+                                                <button onclick="printInvoice('EB-7841')">Print Invoice</button>
+                                                <button onclick="createReturn('EB-7841')">Create Return</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Bulk Actions -->
+                <div class="bulk-actions" id="bulkActions" style="display: none;">
+                    <div class="bulk-info">
+                        <span id="selectedCount">0</span> orders selected
+                    </div>
+                    <div class="bulk-buttons">
+                        <select class="bulk-select" onchange="handleBulkAction(this.value)">
+                            <option value="">Bulk Actions</option>
+                            <option value="confirm">Confirm Selected</option>
+                            <option value="process">Process Selected</option>
+                            <option value="ship">Ship Selected</option>
+                            <option value="cancel">Cancel Selected</option>
+                            <option value="export">Export Selected</option>
+                        </select>
+                        <button class="bulk-apply-btn luxury-btn" onclick="applyBulkAction()">
+                            Apply
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <div class="pagination-info">
+                        Showing 1-5 of 124 orders
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn prev-btn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="pagination-pages">
+                            <span class="page-number active">1</span>
+                            <span class="page-number">2</span>
+                            <span class="page-number">3</span>
+                            <span class="page-dots">...</span>
+                            <span class="page-number">25</span>
+                        </div>
+                        <button class="pagination-btn next-btn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2>Order Details - <span id="modalOrderId">#EB-7845</span></h2>
+                <span class="modal-close" onclick="closeOrderModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="order-details-content">
+                    <!-- Order details will be loaded here -->
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Loading order details...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-orders.js"></script>
+</body>
+</html>
+                                        

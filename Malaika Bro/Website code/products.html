@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | EliteBazaar</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Premium Header -->
+    <header class="luxury-header">
+        <div class="container">
+            <div class="brand-logo">
+                <div class="logo-icon">EB</div>
+                <div class="logo-text">
+                    <span class="logo-main">EliteBazaar</span>
+                    <span class="logo-tagline">Luxury Redefined</span>
+                </div>
+            </div>
+
+            <nav class="luxury-nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a href="products.html" class="nav-item active">
+                    <span class="nav-icon">🛍️</span>
+                    <span class="nav-text">Collections</span>
+                </a>
+                <a href="product-details.html" class="nav-item">
+                    <span class="nav-icon">⭐</span>
+                    <span class="nav-text">Featured</span>
+                </a>
+                <a href="cart.html" class="nav-item">
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-text">Cart</span>
+                    <span class="cart-badge">3</span>
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" placeholder="Search luxury items..." class="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <a href="login.html" class="auth-btn">
+                    <span class="auth-icon">👤</span>
+                    <span>Account</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Main Section -->
+    <main class="products-main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="current">Collections</span>
+                </div>
+                <h1 class="page-title">Curated Collections</h1>
+                <p class="page-subtitle">Discover exceptional craftsmanship and unparalleled elegance</p>
+            </div>
+
+            <div class="products-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filters-header">
+                        <h3>Refine Selection</h3>
+                        <button class="clear-filters-btn">Clear All</button>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">Price Range</h4>
+                        <div class="price-filter">
+                            <div class="price-inputs">
+                                <input type="number" placeholder="Min" class="price-input" min="0">
+                                <span class="price-separator">-</span>
+                                <input type="number" placeholder="Max" class="price-input" min="0">
+                            </div>
+                            <div class="price-slider-container">
+                                <input type="range" class="price-slider" min="0" max="5000" value="2500">
+                            </div>
+                            <div class="price-display">
+                                <span>$0 - $5,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">Categories</h4>
+                        <div class="filter-options">
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="category" value="watches">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Luxury Timepieces</span>
+                                    <span class="option-count">24</span>
+                                </span>
+                            </label>
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="category" value="fashion">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Designer Fashion</span>
+                                    <span class="option-count">36</span>
+                                </span>
+                            </label>
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="category" value="electronics">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Premium Electronics</span>
+                                    <span class="option-count">18</span>
+                                </span>
+                            </label>
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="category" value="home">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Home & Decor</span>
+                                    <span class="option-count">42</span>
+                                </span>
+                            </label>
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="category" value="accessories">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Luxury Accessories</span>
+                                    <span class="option-count">29</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Brands -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">Designer Brands</h4>
+                        <div class="filter-options">
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="brand" value="rolex">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Rolex</span>
+                                    <span class="option-count">8</span>
+                                </span>
+                            </label>
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="brand" value="gucci">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Gucci</span>
+                                    <span class="option-count">12</span>
+                                </span>
+                            </label>
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="brand" value="apple">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Apple</span>
+                                    <span class="option-count">6</span>
+                                </span>
+                            </label>
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="brand" value="dyson">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Dyson</span>
+                                    <span class="option-count">4</span>
+                                </span>
+                            </label>
+                            <label class="luxury-checkbox">
+                                <input type="checkbox" name="brand" value="hermes">
+                                <span class="checkmark"></span>
+                                <span class="option-text">
+                                    <span>Hermès</span>
+                                    <span class="option-count">7</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">Exclusive Features</h4>
+                        <div class="filter-tags">
+                            <button class="filter-tag">Limited Edition</button>
+                            <button class="filter-tag">Handcrafted</button>
+                            <button class="filter-tag">Sustainable</button>
+                            <button class="filter-tag">Vintage</button>
+                            <button class="filter-tag">Customizable</button>
+                        </div>
+                    </div>
+
+                    <!-- Rating -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">Customer Rating</h4>
+                        <div class="rating-filter">
+                            <label class="rating-option">
+                                <input type="radio" name="rating" value="5">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-text">& Up</span>
+                            </label>
+                            <label class="rating-option">
+                                <input type="radio" name="rating" value="4">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-text">& Up</span>
+                            </label>
+                            <label class="rating-option">
+                                <input type="radio" name="rating" value="3">
+                                <span class="stars">★★★☆☆</span>
+                                <span class="rating-text">& Up</span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="products-content">
+                    <!-- Products Toolbar -->
+                    <div class="products-toolbar">
+                        <div class="toolbar-left">
+                            <span class="results-count">Showing 48 exquisite items</span>
+                        </div>
+                        <div class="toolbar-right">
+                            <div class="sort-container">
+                                <label class="sort-label">Sort by:</label>
+                                <select class="sort-select">
+                                    <option value="featured">Featured</option>
+                                    <option value="newest">Newest Arrivals</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="rating">Customer Rating</option>
+                                    <option value="bestselling">Bestselling</option>
+                                </select>
+                            </div>
+                            <div class="view-options">
+                                <button class="view-btn active" data-view="grid">
+                                    <span class="view-icon">◼️◼️</span>
+                                </button>
+                                <button class="view-btn" data-view="list">
+                                    <span class="view-icon">📋</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Product 1 -->
+                        <div class="product-card luxury-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chronograph Watch">
+                                <div class="product-badges">
+                                    <span class="badge premium">Premium</span>
+                                    <span class="badge limited">Limited</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn wishlist-btn" title="Add to Wishlist">
+                                        <span class="action-icon">❤️</span>
+                                    </button>
+                                    <button class="action-btn quick-view-btn" title="Quick View">
+                                        <span class="action-icon">👁️</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-brand">Rolex</div>
+                                <h3 class="product-title">Submariner Chronograph</h3>
+                                <p class="product-description">Swiss automatic movement with date function</p>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-count">(128)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$8,500.00</span>
+                                    <span class="original-price">$9,999.00</span>
+                                </div>
+                                <button class="add-to-cart-btn luxury-btn">
+                                    <span class="btn-icon">🛒</span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="product-card luxury-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Designer Handbag">
+                                <div class="product-badges">
+                                    <span class="badge new">New</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn wishlist-btn" title="Add to Wishlist">
+                                        <span class="action-icon">❤️</span>
+                                    </button>
+                                    <button class="action-btn quick-view-btn" title="Quick View">
+                                        <span class="action-icon">👁️</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-brand">Gucci</div>
+                                <h3 class="product-title">GG Marmont Matelassé</h3>
+                                <p class="product-description">Leather shoulder bag with iconic GG logo</p>
+                                <div class="product-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-count">(89)</span>
+                                </div>
+                                <div class="product-price">
+                                    <span class="current-price">$2,300.00</span>
+                                </div>
+                                <button class="add-to-cart-btn luxury-btn">
+                                    <span class="btn-icon">🛒</span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Continue with more products... -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="pagination-btn prev-btn" disabled>
+                            <span class="btn-icon">←</span>
+                            Previous
+                        </button>
+                        <div class="pagination-numbers">
+                            <button class="page-number active">1</button>
+                            <button class="page-number">2</button>
+                            <button class="page-number">3</button>
+                            <span class="page-ellipsis">...</span>
+                            <button class="page-number">8</button>
+                        </div>
+                        <button class="pagination-btn next-btn">
+                            Next
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Luxury Footer -->
+    <footer class="luxury-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <div class="logo-icon">EB</div>
+                        <span>EliteBazaar</span>
+                    </div>
+                    <p class="footer-tagline">Redefining luxury shopping experience</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Shop</h4>
+                        <a href="products.html">All Products</a>
+                        <a href="#">New Arrivals</a>
+                        <a href="#">Best Sellers</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Shipping Info</a>
+                        <a href="#">Returns</a>
+                    </div>
+                    
+                     <div class="link-group">
+                        <h4>Company</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 EliteBazaar. All rights reserved. Crafted with luxury in mind.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
